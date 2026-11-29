@@ -1,54 +1,42 @@
-"use client";
+import type { Metadata } from "next";
+import { FiArrowUpRight } from "react-icons/fi";
 
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa";
-import { Button } from "@/components/ui/button";
+export const metadata: Metadata = { title: "Contact" };
 
-const Contact = () => {
+const channels = [
+  { label: "Email", href: "mailto:ahmetkurtms@hotmail.com", handle: "ahmetkurtms@hotmail.com", external: false },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmetkurtms/", handle: "in/ahmetkurtms", external: true },
+  { label: "GitHub", href: "https://github.com/ahmetkurtms", handle: "@ahmetkurtms", external: true },
+];
+
+export default function Contact() {
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center">
-      <div className="container mx-auto px-4 py-16 text-center">
-        <h1 className="text-4xl font-bold mb-8">Contact Me</h1>
-        <p className="text-xl mb-12 text-gray-300">
-          Feel free to reach out to me via any of the platforms below!
-        </p>
+    <div>
+      <h1 className="font-display text-6xl tracking-[-0.03em] sm:text-7xl">Contact</h1>
 
-        <div className="flex flex-col md:flex-row gap-6 justify-center">
+      <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+        Feel free to reach out by email or on any of the platforms below.
+      </p>
 
-          {/* Email Button */}
-          <a href="mailto:ahmetkurtms@hotmail.com">
-            <Button className="w-full md:w-auto bg-zinc-900 border-green-500/20 hover:border-green-500/50 hover:bg-green-500">
-              <FaEnvelope className="mr-2 h-5 w-5" />
-              Email
-            </Button>
-          </a>
-
-          {/* Instagram Button */}
-          <a href="https://instagram.com/ahmetkurtms" target="_blank" rel="noopener noreferrer">
-            <Button className="w-full md:w-auto bg-zinc-900 border-green-500/20 hover:border-green-500/50 hover:bg-green-500">
-              <FaInstagram className="mr-2 h-5 w-5" />
-              Instagram
-            </Button>
-          </a>
-
-          {/* LinkedIn Button */}
-          <a href="https://linkedin.com/in/ahmetkurtms" target="_blank" rel="noopener noreferrer">
-            <Button className="w-full md:w-auto bg-zinc-900 border-green-500/20 hover:border-green-500/50 hover:bg-green-500">
-              <FaLinkedin className="mr-2 h-5 w-5" />
-              LinkedIn
-            </Button>
-          </a>
-
-          {/* GitHub Button */}
-          <a href="https://github.com/ahmetkurtms" target="_blank" rel="noopener noreferrer">
-            <Button className="w-full md:w-auto bg-zinc-900 border-green-500/20 hover:border-green-500/50 hover:bg-green-500">
-              <FaGithub className="mr-2 h-5 w-5" />
-              GitHub
-            </Button>
-          </a>
-        </div>
-      </div>
-    </main>
+      <ul className="mt-14 border-t border-line">
+        {channels.map(({ label, href, handle, external }) => (
+          <li key={label}>
+            <a
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group flex items-center justify-between gap-4 border-b border-line py-5 sm:py-6"
+            >
+              <span className="font-display text-2xl transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
+                {label}
+              </span>
+              <span className="flex min-w-0 items-center gap-2 text-sm text-muted transition-colors group-hover:text-fg">
+                <span className="truncate">{handle}</span>
+                <FiArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
-};
-
-export default Contact;
+}
