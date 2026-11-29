@@ -1,16 +1,21 @@
 import type { Config } from "tailwindcss";
 
+const withVar = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg: withVar("bg"),
+        fg: withVar("fg"),
+        muted: withVar("muted"),
+        line: withVar("line"),
+        card: withVar("card"),
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
     },
   },
